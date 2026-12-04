@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Web Streaming</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 1. Role Selection View -->
+  <main id="view-menu" class="screen active">
+    <div class="role-actions">
+      <button id="btn-role-sharer" class="btn-outline" type="button">Sharer</button>
+      <button id="btn-role-client" class="btn-outline" type="button">Client</button>
+    </div>
+  </main>
+
+  <!-- 2. Client View -->
+  <section id="view-client" class="screen screen-client">
+    <video id="remote-video" autoplay playsinline></video>
+    <div id="no-signal" class="no-signal">NO SIGNAL</div>
+    <button id="btn-unmute" class="btn-outline btn-floating-bottom hidden" type="button">
+      Aktifkan Audio
+    </button>
+    <button id="btn-client-back" class="btn-outline btn-floating-top hidden-idle" type="button">
+      Kembali
+    </button>
+  </section>
+
+  <!-- 3. Sharer Auth / Conflict / Notice View -->
+  <section id="view-sharer-setup" class="screen">
+    <div class="panel">
+      <h1 id="setup-title" class="panel-title">Mulai Share Screen</h1>
+      <p id="setup-message" class="panel-message hidden"></p>
+
+      <!-- Password Form -->
+      <form id="form-password" class="panel-form hidden">
+        <input
+          id="input-password"
+          class="input-outline"
+          type="password"
+          placeholder="Masukkan password"
+          autocomplete="current-password"
+          required
+        />
+        <p id="password-error" class="error-text hidden"></p>
+        <div class="panel-actions">
+          <button id="btn-submit-password" class="btn-outline" type="submit">Lanjut</button>
+          <button id="btn-setup-back-form" class="btn-outline" type="button">Kembali</button>
+        </div>
+      </form>
+
+      <!-- Conflict Options (Device ke-3) -->
+      <div id="conflict-actions" class="panel-actions hidden">
+        <button id="btn-takeover-prompt" class="btn-outline" type="button">
+          Putuskan &amp; Ambil Alih Layar
+        </button>
+        <button id="btn-conflict-back" class="btn-outline" type="button">
+          Kembali ke Menu
+        </button>
+      </div>
+
+      <!-- Picker Retry / Generic Notice Actions -->
+      <div id="notice-actions" class="panel-actions hidden">
+        <button id="btn-retry-capture" class="btn-outline hidden" type="button">
+          Pilih Layar Sekarang
+        </button>
+        <button id="btn-notice-back" class="btn-outline" type="button">
+          Kembali ke Menu
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Active Sharer View -->
+  <section id="view-sharer-active" class="screen">
+    <div class="sharer-active-layout">
+      <div class="sharer-header">
+        <div class="sharer-status-group">
+          <span class="status-dot"></span>
+          <span id="sharer-status-text">Sedang Share Screen</span>
+          <span class="meta-badge" id="sharer-audio-badge">Audio: -</span>
+          <span class="meta-badge" id="sharer-clients-badge">Client: 0</span>
+        </div>
+        <button id="btn-stop-share" class="btn-outline" type="button">Berhenti Share</button>
+      </div>
+      <div class="preview-wrapper">
+        <video id="local-preview" autoplay playsinline muted></video>
+      </div>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
